@@ -1,4 +1,3 @@
-from collections.abc import Iterator
 from abc import ABC, abstractmethod
 from enum import StrEnum, auto
 
@@ -10,7 +9,7 @@ class GroupIterationType(StrEnum):
 
 class IPayload(ABC):
     @abstractmethod
-    def generatePayload() -> list[dict[str, str]]:
+    def generatePayload(self) -> list[dict[str, str]]:
         pass
 
 
@@ -68,9 +67,9 @@ class Group(IPayload):
             k = s
             combined_payload = dict()
             for i in range(len(generated_payloads)):
-                j = k%len(a[i])
-                combined_payload = combined_payload | a[i][j]
-                k //= len(a[i])
+                j = k%len(generated_payloads[i])
+                combined_payload = combined_payload | generated_payloads[i][j]
+                k //= len(generated_payloads[i])
             
             final_payload.append(combined_payload)
             s += 1
@@ -79,9 +78,9 @@ class Group(IPayload):
 
     def generatePayload(self) -> list[dict[str, str]]:
         if self.iteration_type == GroupIterationType.ALL_COMBINATIONS:
-            return self.__generateParallelTypePayload()
-        elif self.iteration_type == GroupIterationType.PARALLEL:
             return self.__generateParallelPayload()
+        elif self.iteration_type == GroupIterationType.PARALLEL:
+            return self.__generateALLCOMBINATIONSPayload()
         else:
-            raise Exception(f"Wron group iteration type provided: {self.iteration_type}")
+            raise Exception(f"Wrong group iteration type provided: {self.iteration_type}")
 
