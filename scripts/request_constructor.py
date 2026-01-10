@@ -1,7 +1,8 @@
 from groups import IPayload
 
 
-def construct(template, payload: IPayload):
+def construct(template: str, payload: IPayload) -> None:
     for p in payload.generatePayload():
-        template.format(*p)
+        print(template.format(**p))
+
 

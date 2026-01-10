@@ -28,7 +28,7 @@ class Payload(IPayload):
 
 
 class Group(IPayload):
-    def __init__(self, payloads: list[IPayload], iteration_type: GroupIterationType) -> None:
+    def __init__(self, iteration_type: GroupIterationType, payloads: list[IPayload]) -> None:
         self.payloads = payloads
         self.iteration_type=iteration_type
     
